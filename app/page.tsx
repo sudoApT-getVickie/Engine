@@ -52,7 +52,7 @@ export default function Desktop() {
         <WindowFrame title="MEDIA_PLAYER.EXE" width="w-full max-w-3xl">
            <div className="bg-black shadow-win-inset p-1 relative z-10">
              <iframe 
-                src="https://open.spotify.com/embed/playlist/0vvXsWCC9xrXsKd4FyS8kM?utm_source=generator&theme=0" 
+                src="https://open.spotify.com/embed/playlist/186ZcpTrBcYg4D7cz6gTSX?utm_source=generator&theme=0" 
                 width="100%" 
                 height="352" 
                 frameBorder="0" 
