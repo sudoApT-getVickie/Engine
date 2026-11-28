@@ -12,7 +12,7 @@ export default function Desktop() {
         playsInline
         className="fixed top-0 left-0 w-full h-full object-cover -z-10 pointer-events-none transform-gpu"
       >
-        <source src="/Rowdy-Turbo-s/hero.mp4" type="video/mp4" />
+        <source src="/Engine/hero.mp4" type="video/mp4" />
       </video>
 
       {/* Section 1: Hero / Welcome Window */}
@@ -43,7 +43,7 @@ export default function Desktop() {
           playsInline
           className="absolute top-0 left-0 w-full h-full object-cover -z-10 pointer-events-none transform-gpu"
         >
-          <source src="/Rowdy-Turbo-s/music.mp4" type="video/mp4" />
+          <source src="/Engine/music.mp4" type="video/mp4" />
         </video>
 
         {/* Dark overlay for readability */}
