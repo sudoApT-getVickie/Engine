@@ -12,6 +12,10 @@ const starborn = localFont({
 export const metadata: Metadata = {
   title: "Desktop OS",
   description: "Retro Web Desktop",
+  icons: {
+    icon: "/Engine/favicon.jpg",
+    apple: "/Engine/favicon.jpg",
+  },
 };
 
 export default function RootLayout({
@@ -20,7 +24,6 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    // Inject the CSS variable so Tailwind can access it globally
     <html lang="en" className={starborn.variable}>
       <body>{children}</body>
     </html>
