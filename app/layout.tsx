@@ -10,8 +10,8 @@ const starborn = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Desktop OS",
-  description: "Retro Web Desktop",
+  title: "Sudo-Apt",
+  description: "A HEART",
   icons: {
     icon: "/Engine/favicon.jpg",
     apple: "/Engine/favicon.jpg",
