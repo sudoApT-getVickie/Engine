@@ -1,6 +1,56 @@
 import WindowFrame from './WindowFrame';
 import NodeNetwork from './NodeNetwork';
 
+interface GameShortcut {
+  name: string;
+  emoji: string;
+  badgeBg: string;
+  href?: string;
+}
+
+const GAME_SHORTCUTS: GameShortcut[] = [
+  {
+    name: 'Rowdy_Turbo.exe',
+    emoji: '🚗',
+    badgeBg: 'bg-red-500',
+  },
+  {
+    name: 'Cyber_Snake.exe',
+    emoji: '🐍',
+    badgeBg: 'bg-green-500',
+  },
+  {
+    name: 'NFS_Retro.exe',
+    emoji: '🏎️',
+    badgeBg: 'bg-blue-600',
+    href: 'https://needforspeed.retrodrive.workers.dev/',
+  },
+  {
+    name: 'NFS_Most_Wanted.exe',
+    emoji: '🚨',
+    badgeBg: 'bg-amber-500',
+    href: 'https://web.nfsmwo.com/',
+  },
+  {
+    name: 'NFS_Carbon.exe',
+    emoji: ' canyon' === ' canyon' ? '🏁' : '🏁',
+    badgeBg: 'bg-zinc-800',
+    href: 'https://nfscrb.xyz/',
+  },
+  {
+    name: 'NFS_The_Run.exe',
+    emoji: '🛣️',
+    badgeBg: 'bg-orange-600',
+    href: 'https://therunline.net/#how',
+  },
+  {
+    name: 'NFS_Underground_2.exe',
+    emoji: '🌃',
+    badgeBg: 'bg-purple-700',
+    href: 'https://nfsu2.xyz/#play',
+  },
+];
+
 export default function GamesHubWindow() {
   return (
     <section className="w-full min-h-screen flex-shrink-0 flex items-center justify-center p-4 sm:p-8 snap-center">
@@ -19,34 +69,43 @@ export default function GamesHubWindow() {
             </p>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
-              {/* Game 1: Rowdy Turbo */}
-              <div className="flex flex-col items-center gap-2 p-2 cursor-pointer border border-transparent hover:border-dotted hover:border-win-gray-dark active:bg-win-blue active:text-white transition-colors">
-                <div className="w-16 h-16 bg-red-500 shadow-win-outset flex items-center justify-center text-4xl select-none">
-                  🚗
-                </div>
-                <span className="text-sm bg-transparent px-1">Rowdy_Turbo.exe</span>
-              </div>
+              {GAME_SHORTCUTS.map((game) => {
+                const iconContent = (
+                  <>
+                    <div
+                      className={`w-16 h-16 ${game.badgeBg} shadow-win-outset flex items-center justify-center text-4xl select-none`}
+                    >
+                      {game.emoji}
+                    </div>
+                    <span className="text-sm bg-transparent px-1 break-all">
+                      {game.name}
+                    </span>
+                  </>
+                );
 
-              {/* Game 2: Cyber Snake */}
-              <div className="flex flex-col items-center gap-2 p-2 cursor-pointer border border-transparent hover:border-dotted hover:border-win-gray-dark active:bg-win-blue active:text-white transition-colors">
-                <div className="w-16 h-16 bg-green-500 shadow-win-outset flex items-center justify-center text-4xl select-none">
-                  🐍
-                </div>
-                <span className="text-sm bg-transparent px-1">Cyber_Snake.exe</span>
-              </div>
+                const itemClasses =
+                  'flex flex-col items-center gap-2 p-2 cursor-pointer border border-transparent hover:border-dotted hover:border-win-gray-dark active:bg-win-blue active:text-white transition-colors';
 
-              {/* Game 3: External Redirect to Need For Speed */}
-              <a
-                href="https://needforspeed.retrodrive.workers.dev/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex flex-col items-center gap-2 p-2 cursor-pointer border border-transparent hover:border-dotted hover:border-win-gray-dark active:bg-win-blue active:text-white transition-colors no-underline text-black"
-              >
-                <div className="w-16 h-16 bg-blue-600 shadow-win-outset flex items-center justify-center text-4xl select-none">
-                  🏎️
-                </div>
-                <span className="text-sm bg-transparent px-1">NFS_Retro.exe</span>
-              </a>
+                if (game.href) {
+                  return (
+                    <a
+                      key={game.name}
+                      href={game.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`${itemClasses} no-underline text-black`}
+                    >
+                      {iconContent}
+                    </a>
+                  );
+                }
+
+                return (
+                  <div key={game.name} className={itemClasses}>
+                    {iconContent}
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
