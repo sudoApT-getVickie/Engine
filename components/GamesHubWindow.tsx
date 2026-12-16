@@ -6,6 +6,7 @@ interface GameShortcut {
   emoji: string;
   badgeBg: string;
   href?: string;
+  download?: boolean;
 }
 
 const GAME_SHORTCUTS: GameShortcut[] = [
@@ -33,7 +34,7 @@ const GAME_SHORTCUTS: GameShortcut[] = [
   },
   {
     name: 'NFS_Carbon.exe',
-    emoji: ' canyon' === ' canyon' ? '🏁' : '🏁',
+    emoji: '🏁',
     badgeBg: 'bg-zinc-800',
     href: 'https://nfscrb.xyz/',
   },
@@ -48,6 +49,13 @@ const GAME_SHORTCUTS: GameShortcut[] = [
     emoji: '🌃',
     badgeBg: 'bg-purple-700',
     href: 'https://nfsu2.xyz/#play',
+  },
+  {
+    name: 'blur.torrent',
+    emoji: '🧲',
+    badgeBg: 'bg-teal-600',
+    href: '/Engine/blur.torrent',
+    download: true,
   },
 ];
 
@@ -91,8 +99,9 @@ export default function GamesHubWindow() {
                     <a
                       key={game.name}
                       href={game.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      download={game.download ? true : undefined}
+                      target={game.download ? undefined : '_blank'}
+                      rel={game.download ? undefined : 'noopener noreferrer'}
                       className={`${itemClasses} no-underline text-black`}
                     >
                       {iconContent}
