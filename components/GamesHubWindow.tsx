@@ -1,5 +1,6 @@
 import WindowFrame from './WindowFrame';
 import NodeNetwork from './NodeNetwork';
+import SnowCap from './SnowCap';
 
 interface GameShortcut {
   name: string;
@@ -81,9 +82,10 @@ export default function GamesHubWindow() {
                 const iconContent = (
                   <>
                     <div
-                      className={`w-16 h-16 ${game.badgeBg} shadow-win-outset flex items-center justify-center text-4xl select-none`}
+                      className={`relative overflow-hidden w-16 h-16 ${game.badgeBg} shadow-win-outset flex items-center justify-center text-4xl select-none`}
                     >
-                      {game.emoji}
+                      <span className="relative z-0">{game.emoji}</span>
+                      <SnowCap />
                     </div>
                     <span className="text-sm bg-transparent px-1 break-all">
                       {game.name}
